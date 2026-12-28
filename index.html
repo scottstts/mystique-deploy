@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2310232f' stroke='%23ce9d55' stroke-width='2'/%3E%3Cpath d='M8.5 24V14a7.5 7.5 0 0 1 15 0V24' fill='%23254851' stroke='%23efd6a4' stroke-width='2'/%3E%3Cpath d='M16 23q-1-8 4-9 0 5-4 5m0 1q-5 0-5-5 5 1 5 5m0-4q-5-4 0-7 4 3 0 7' fill='%2384f3d9'/%3E%3Cpath d='M7 24H25M16 5V6' fill='none' stroke='%23d7a45e' stroke-linecap='round' stroke-width='3'/%3E%3C/svg%3E" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#081314" />
+    <title>Mystique · The House Under Glass</title>
+    <meta name="description" content="Explore a house where rooms fold into one another and a garden fits under glass. Follow Nell’s letter in Mystique, a first-person puzzle game for desktop browsers." />
+    <link rel="canonical" href="https://mystique.scottsun.io" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mystique" />
+    <meta property="og:title" content="Mystique · The House Under Glass" />
+    <meta property="og:description" content="Follow Nell’s letter through a library of impossible rooms in this first-person puzzle game for desktop browsers." />
+    <meta property="og:url" content="https://mystique.scottsun.io" />
+    <meta property="og:image" content="https://mystique.scottsun.io/og_image.jpeg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mystique above a candlelit writing table and a spiral staircase in the Great Library." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mystique · The House Under Glass" />
+    <meta name="twitter:description" content="Follow Nell’s letter through a library of impossible rooms in this first-person puzzle game for desktop browsers." />
+    <meta name="twitter:image" content="https://mystique.scottsun.io/og_image.jpeg" />
+    <meta name="twitter:image:alt" content="Mystique above a candlelit writing table and a spiral staircase in the Great Library." />
+    <script type="module" crossorigin src="/assets/index-CwWVOn64.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-79Xvy-3y.css">
+  </head>
+  <body>
+    <main id="app" data-state="loading">
+      <canvas id="world" aria-label="The House Under Glass"></canvas>
+      <div id="play" aria-label="Exploration">
+        <div id="chapter" hidden></div>
+        <div id="aim"></div>
+        <div class="captions">
+          <div id="verb" hidden><kbd>E</kbd><span id="verb-text"></span></div>
+          <div id="whisper" role="status" hidden></div>
+        </div>
+        <div id="telescope" hidden>
+          <div class="ocular"></div>
+          <div class="bindings"><span><kbd>Mouse</kbd> Look</span><span><kbd>Wheel</kbd> Focus</span><span><kbd>E</kbd> Step back</span></div>
+        </div>
+        <section id="paper" hidden aria-label="Journal" aria-live="polite">
+          <article>
+            <figure aria-hidden="true">
+              <canvas width="860" height="930"></canvas>
+              <figcaption></figcaption>
+            </figure>
+            <div class="leaf">
+              <header><span id="rubric"></span><span id="hours"></span></header>
+              <div class="lines">
+                <h2 id="heading"></h2>
+                <div class="flourish" aria-hidden="true">✧</div>
+                <p id="entry"></p>
+                <p id="postscript"></p>
+              </div>
+              <div id="folio"></div>
+            </div>
+          </article>
+          <div class="bindings">
+            <span id="page-keys"><kbd>A D</kbd> Turn page</span>
+            <span id="clue-key"><kbd>H</kbd> <span id="clue-label">Clue</span></span>
+            <span><kbd>E</kbd> <span id="close-label">Close</span></span>
+          </div>
+        </section>
+      </div>
+      <div id="curtain"></div>
+      <section id="veil" aria-label="Game menu">
+        <picture class="hero" aria-hidden="true">
+          <source media="(orientation: portrait) and (pointer: coarse)" srcset="/hero/library-portrait.jpeg" />
+          <img src="/hero/library.jpeg" alt="" fetchpriority="high" />
+        </picture>
+        <div class="frontispiece">
+          <div class="seal" aria-hidden="true"><img alt="" /></div>
+          <h1 id="title">Mystique</h1>
+          <p class="subtitle" id="subtitle">The House Under Glass</p>
+          <div id="loading" hidden>
+            <div class="stage">
+              <span id="status" role="status">Opening the house</span>
+              <span id="percent" aria-hidden="true">0%</span>
+            </div>
+            <div class="track"><div id="progress" role="progressbar" aria-labelledby="status" aria-valuenow="0"></div></div>
+          </div>
+          <p id="mobile" hidden>Magic failed, <span>Please visit on desktop, </span><span>Chromium browsers recommended.</span></p>
+          <div id="actions" hidden>
+            <button type="button" id="enter">Enter the house</button>
+            <div id="menu-tools">
+              <button type="button" id="preferences" class="quiet" aria-expanded="false" aria-controls="options">Settings</button>
+              <button type="button" id="return" class="quiet" hidden>Return to library</button>
+              <button type="button" id="new" class="quiet" hidden>New visit</button>
+            </div>
+            <div id="options" hidden>
+              <label>Volume <input type="range" min="0" max="100" step="1" id="volume" /></label>
+              <label>Look speed <input type="range" min="25" max="220" step="5" id="speed" /></label>
+              <label>Camera motion <input type="checkbox" id="motion" /></label>
+            </div>
+            <div id="confirm" hidden>
+              <p>Replace your saved visit?</p>
+              <button type="button" class="quiet" id="replace">Start again</button>
+              <button type="button" class="quiet" id="keep">Cancel</button>
+            </div>
+            <p id="notice" role="status"></p>
+          </div>
+          <div id="failure" hidden role="alert">
+            <p id="failure-title">The house could not open</p>
+            <pre id="diagnostic"></pre>
+            <button type="button" id="retry">Try again</button>
+          </div>
+        </div>
+        <footer aria-label="Controls" hidden>
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span>
+          <span><svg role="img" aria-label="Mouse" viewBox="0 0 18 25" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="1" width="15" height="23" rx="7.5"/><path d="M9 6v4" stroke-width="2" stroke-linecap="round"/></svg> Look</span>
+          <span><kbd>Shift</kbd> Hasten</span>
+          <span><kbd>E</kbd> Interact</span>
+          <span><kbd>J</kbd> Journal</span>
+          <span><kbd>H</kbd> Clue</span>
+          <span><kbd>Esc</kbd> Pause</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
